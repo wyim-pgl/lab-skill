@@ -29,3 +29,7 @@ For Claude Code, copy the folder to `~/.claude/skills/` instead. Restart the too
 ## Lab wiki
 
 [lab-wiki](skills/lab-wiki/SKILL.md) reconstructs project context from the lab wiki and follows its current rules for updates. Copy `skills/lab-wiki` into the appropriate skills directory. A user needs access to the wiki repository and can set `PGL_WIKI` to an existing local clone.
+
+## Figure
+
+[figure](skills/figure/SKILL.md) draws paper and grant figures with the lab's tools (seaborn with the wiki's `nature_style.py`, plottable for tables, R `pheatmap` with `ward.D2` for heatmaps) and sizes and colours them for a target journal. [journals.md](skills/figure/references/journals.md) lists column widths, fonts, resolution and colour mode for 12 journals, and each journal's palette with its source: Nature's official colour-blind palette (Okabe-Ito), palettes derived from Science, NEJM and Lancet figures (ggsci), and Okabe-Ito where a journal publishes none. Python and R helpers are in `skills/figure/scripts/`. Copy `skills/figure` into the appropriate skills directory.
