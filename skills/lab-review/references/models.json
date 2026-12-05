@@ -1,6 +1,21 @@
 {
-  "_note": "Model per tier and engine. Checked 2026-12-05 on WON: claude aliases; `codex debug models`; `agy models`. Gemini tiers below the top are a guess within the Hydrogen family (lower effort = faster); change them here.",
-  "claude": {"fast": "haiku", "vision": "sonnet", "text": "sonnet", "top": "fable"},
-  "codex":  {"fast": "gpt-6-luna", "vision": "gpt-6.1-terra", "text": "gpt-6.2-sol", "top": "gpt-6.2-astra"},
-  "agy":    {"fast": "gemini-4-hydrogen-low", "vision": "gemini-4-hydrogen-medium", "text": "gemini-4-hydrogen-medium", "top": "gemini-4-hydrogen-xhigh"}
+  "_note": "Model per tier and engine. Checked 2026-12-05 on WON: claude aliases; `codex debug models`; `agy models`. Gemini: Carbon for fast/vision/text and Hydrogen for the final review (author choice 2026-12-05).",
+  "claude": {
+    "fast": "haiku",
+    "vision": "sonnet",
+    "text": "sonnet",
+    "top": "fable"
+  },
+  "codex": {
+    "fast": "gpt-6-luna",
+    "vision": "gpt-6.1-terra",
+    "text": "gpt-6.2-sol",
+    "top": "gpt-6.2-astra"
+  },
+  "agy": {
+    "fast": "gemini-4-carbon-low",
+    "vision": "gemini-4-carbon-medium",
+    "text": "gemini-4-carbon-medium",
+    "top": "gemini-4-hydrogen-xhigh"
+  }
 }

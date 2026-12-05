@@ -14,9 +14,9 @@ From `references/models.json` (edit there; checked 2026-12-05):
 
 | Tier | Job | Claude Code | Codex | Gemini (agy) |
 |---|---|---|---|---|
-| fast | number checks | `haiku` | `gpt-6-luna` | `gemini-4-hydrogen-low` |
-| vision | figures (reads images) | `sonnet` | `gpt-6.1-terra` | `gemini-4-hydrogen-medium` |
-| text | one section per subagent | `sonnet` | `gpt-6.2-sol` | `gemini-4-hydrogen-medium` |
+| fast | number checks | `haiku` | `gpt-6-luna` | `gemini-4-carbon-low` |
+| vision | figures (reads images) | `sonnet` | `gpt-6.1-terra` | `gemini-4-carbon-medium` |
+| text | one section per subagent | `sonnet` | `gpt-6.2-sol` | `gemini-4-carbon-medium` |
 | top | final review | `fable` | `gpt-6.2-astra` | `gemini-4-hydrogen-xhigh` |
 
 ## 1. Prepare
