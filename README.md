@@ -33,3 +33,7 @@ For Claude Code, copy the folder to `~/.claude/skills/` instead. Restart the too
 ## Figure
 
 [figure](skills/figure/SKILL.md) draws paper and grant figures with the lab's tools (seaborn with the wiki's `nature_style.py`, plottable for tables, R `pheatmap` with `ward.D2` for heatmaps) and sizes and colours them for a target journal. [journals.md](skills/figure/references/journals.md) lists column widths, fonts, resolution and colour mode for 12 journals, and each journal's palette with its source: Nature's official colour-blind palette (Okabe-Ito), palettes derived from Science, NEJM and Lancet figures (ggsci), and Okabe-Ito where a journal publishes none. Python and R helpers are in `skills/figure/scripts/`. Copy `skills/figure` into the appropriate skills directory.
+
+## Lab review
+
+[lab-review](skills/lab-review/SKILL.md) reviews a lab manuscript, grant proposal or report (DOCX, PDF or Markdown) in parts. A script splits the document into sections, number-bearing sentences, captions and figure images; subagents then check numbers on the fastest model, figures on an image-reading model and each section separately, and the top model verifies, merges and grades every finding into one `FINAL.md`. Reviewer prompts and the finding format are in [prompts.md](skills/lab-review/references/prompts.md). Needs pandoc for DOCX/Markdown or poppler for PDF. Copy `skills/lab-review` into the appropriate skills directory.
