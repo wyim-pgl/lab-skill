@@ -1,8 +1,9 @@
 """Split a document into review parts: sections, numbers and figures.
 
-    python prepare_review.py <document.docx|.pdf|.md> <work_dir>
+    python prepare_review.py <document.docx|.pdf|.md> [work_dir] [--round v0.8]
 
-Writes to <work_dir>:
+Default work_dir: <document folder>/review_rounds/[<round>_]lab-review_<yyyy-mm-dd>/ (the lab's
+review_rounds convention). Writes to work_dir:
   text.md              full text (pandoc for DOCX/MD, pdftotext for PDF)
   sections/NN_slug.md  one file per top-level section
   numbers.tsv          every sentence that contains a number: section, line, numbers, sentence
@@ -118,10 +119,20 @@ def main(src, work):
           f"{len(manifest['figures'])} figure files, {manifest['captions']} captions -> {work}")
 
 
+def default_work(src, round_name=None):
+    import datetime
+    tag = f"{round_name}_" if round_name else ''
+    return Path(src).resolve().parent / 'review_rounds' / f"{tag}lab-review_{datetime.date.today():%Y-%m-%d}"
+
+
 if __name__ == '__main__':
-    if len(sys.argv) != 3:
-        sys.exit(__doc__)
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('document')
+    ap.add_argument('work_dir', nargs='?')
+    ap.add_argument('--round', help='round or manuscript version, e.g. v0.8')
+    a = ap.parse_args()
     for tool in ('pandoc', 'pdftotext', 'pdftoppm'):
         if shutil.which(tool) is None:
             print(f'warning: {tool} not found', file=sys.stderr)
-    main(sys.argv[1], sys.argv[2])
+    main(a.document, a.work_dir or default_work(a.document, a.round))

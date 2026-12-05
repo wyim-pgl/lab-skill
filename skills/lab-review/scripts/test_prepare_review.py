@@ -88,6 +88,23 @@ class PrepareReviewTest(unittest.TestCase):
         self.assertEqual(man['captions'], 1)
         self.assertTrue(any(f.startswith('figures/page') for f in man['figures']))
 
+    def test_run_review_dry_run_plans_parts_per_tier_without_logging(self):
+        work, _ = self.prepare(self.tmp / 'doc.md')
+        r = subprocess.run([sys.executable, str(HERE / 'run_review.py'), str(work), '--engine', 'codex', '--dry-run'],
+                           capture_output=True, text=True, check=True)
+        parts = json.loads((work / 'parts.json').read_text())
+        self.assertEqual([p['tier'] for p in parts], ['fast', 'vision', 'text'])
+        self.assertNotIn('References', ' '.join(f for p in parts for f in p['files']).title())
+        self.assertIn('gpt-6.2-astra', r.stdout)
+        self.assertFalse((work / 'log.md').exists())
+
+    def test_default_work_dir_is_review_rounds_next_to_the_document(self):
+        subprocess.run([sys.executable, str(SCRIPT), str(self.tmp / 'doc.md'), '--round', 'v1'], check=True,
+                       capture_output=True)
+        rounds = list((self.tmp / 'review_rounds').iterdir())
+        self.assertEqual(len(rounds), 1)
+        self.assertTrue(rounds[0].name.startswith('v1_lab-review_'))
+
     def test_refuses_a_non_empty_work_dir(self):
         work = self.tmp / 'busy'
         work.mkdir()
